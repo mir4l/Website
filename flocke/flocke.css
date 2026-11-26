@@ -1,0 +1,425 @@
+/* ================================================
+   FLOCKE — product page on top of the GIVU base styles
+   Same structure & type, winter palette.
+   ================================================ */
+
+/* ---- Language switch: hide the inactive language ---- */
+html[data-lang="en"] body [lang="de"],
+html[data-lang="de"] body [lang="en"] { display: none !important; }
+
+/* ---- Placeholder states (driven by config.js) ---- */
+html:not(.has-store) .when-store,
+html.has-store .when-soon,
+html:not(.has-support) .when-support,
+html.has-support .when-no-support { display: none !important; }
+
+/* ---- Winter tokens ---- */
+.flocke {
+  --purple:       #1f3566;   /* night blue (primary) */
+  --purple-mid:   #2c4a86;
+  --red:          #6aa6f8;   /* badge dot */
+  --orange:       #3f78c9;   /* accent / em / tags */
+  --beige:        #cfe1fb;   /* light ice */
+  --purple-tint:  #e8eff9;
+  --orange-tint:  #edf3fb;
+  --bg:           #f7f9fc;
+  --bg-alt:       #eef3f9;
+  --surface:      #ffffff;
+  --border:       #dfe6ef;
+  --border-2:     #c6d2e1;
+  background: var(--bg);
+}
+.flocke .nav { background: rgba(247,249,252,.86); }
+.flocke .badge { border-color: rgba(31,53,102,.12); }
+.flocke .btn-primary:hover { box-shadow: 0 10px 28px rgba(31,53,102,.28); }
+.flocke .btn-white:hover { box-shadow: 0 10px 28px rgba(207,225,251,.35); }
+.flocke .hero-subtitle strong { color: var(--ink); font-weight: 600; }
+.flocke .nav-icon { border-radius: 8px; }
+
+/* Falling snow canvas — above content, below nav, never catches clicks */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+}
+
+/* ---- Language toggle ---- */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-2);
+  background: var(--surface);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.lang-toggle span {
+  padding: 4px 9px;
+  border-radius: var(--r-pill);
+  color: var(--ink-3);
+  transition: background 0.2s, color 0.2s;
+}
+html[data-lang="de"] .lang-toggle [data-l="de"],
+html[data-lang="en"] .lang-toggle [data-l="en"] {
+  background: var(--purple);
+  color: #fff;
+}
+
+/* ================================================
+   HERO VISUAL — illustrated Mac desktop
+   ================================================ */
+.hero-visual--mac {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.mac {
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 16 / 10.5;
+  border-radius: 18px;
+  padding: 10px;
+  background: #1b1f27;
+  box-shadow: var(--s-xl);
+  position: relative;
+}
+.mac.has-video { padding: 10px; }
+.hero-video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 9px;
+  display: block;
+}
+.mac-stand {
+  width: 30%;
+  height: 16px;
+  margin-top: -2px;
+  background: linear-gradient(#c9ced6, #aeb4be);
+  clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+}
+.mac-screen {
+  position: relative;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  border-radius: 9px;
+  background:
+    radial-gradient(circle at 80% 18%, rgba(255,255,255,.22) 0 7%, transparent 22%),
+    linear-gradient(170deg, #20336a 0%, #3a5aa0 55%, #6f8fca 100%);
+}
+.mac-menubar {
+  position: absolute; inset: 0 0 auto 0;
+  height: 7%;
+  min-height: 16px;
+  background: rgba(255,255,255,.18);
+  backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 10px;
+}
+.mac-apple {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: rgba(255,255,255,.8);
+}
+.mac-menubar-right { display: flex; align-items: center; gap: 8px; }
+.mac-snowicon {
+  color: #fff;
+  font-size: 0.95rem;
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(255,255,255,.8);
+}
+.mac-dot { width: 14px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.55); }
+
+.mac-window {
+  position: absolute;
+  background: #f5f7fb;
+  border-radius: 7px;
+  box-shadow: 0 10px 30px rgba(10,20,50,.35);
+}
+.mac-window--back  { left: 8%;  top: 22%; width: 46%; height: 42%; background: #e9eef6; }
+.mac-window--front { left: 40%; top: 36%; width: 50%; height: 40%; }
+.mac-titlebar {
+  height: 16px;
+  border-bottom: 1px solid rgba(0,0,0,.06);
+  display: flex; align-items: center; gap: 4px; padding: 0 7px;
+}
+.mac-titlebar i { width: 6px; height: 6px; border-radius: 50%; background: #cbd3df; }
+.mac-titlebar i:first-child { background: #ee8b80; }
+.mac-titlebar i:nth-child(2) { background: #f0c66d; }
+.mac-titlebar i:nth-child(3) { background: #7fcb88; }
+.mac-lines { padding: 10px; display: flex; flex-direction: column; gap: 7px; }
+.mac-lines b { display: block; height: 5px; border-radius: 3px; background: #dbe2ec; }
+.mac-lines b:nth-child(2) { width: 75%; }
+.mac-lines b:nth-child(3) { width: 88%; }
+.mac-lines b:nth-child(4) { width: 55%; }
+
+/* Snow lying on top of windows */
+.snowcap {
+  position: absolute;
+  left: -3px; right: -3px; top: -7px;
+  height: 11px;
+  background: #fff;
+  border-radius: 8px 10px 3px 3px;
+  box-shadow: 0 2px 4px rgba(20,40,90,.18);
+}
+.snowcap::before, .snowcap::after {
+  content: '';
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+.snowcap::before { width: 34%; height: 13px; left: 14%; top: -5px; }
+.snowcap::after  { width: 22%; height: 10px; right: 10%; top: -3px; }
+.snowcap--b::before { left: 48%; width: 28%; }
+.snowcap--b::after  { right: 64%; }
+
+/* Ground drift */
+.mac-ground {
+  position: absolute;
+  left: -5%; right: -5%; bottom: -14%;
+  height: 26%;
+  background: #fff;
+  border-radius: 50% 50% 0 0 / 70% 60% 0 0;
+  box-shadow: 0 -2px 10px rgba(255,255,255,.4);
+}
+
+/* Big snowman on the ground */
+.mac-snowman {
+  position: absolute;
+  left: 14%; bottom: 7%;
+  width: 12%;
+  display: flex; flex-direction: column; align-items: center;
+}
+.mac-snowman span {
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 55%, #dfe8f5 100%);
+  box-shadow: 0 2px 4px rgba(20,40,90,.15);
+}
+.sm-head { width: 52%; aspect-ratio: 1; position: relative; z-index: 3; }
+.sm-mid  { width: 74%; aspect-ratio: 1; margin-top: -10%; position: relative; z-index: 2; }
+.sm-base { width: 100%; aspect-ratio: 1; margin-top: -12%; }
+.sm-nose {
+  position: absolute;
+  left: 50%; top: 48%;
+  width: 0; height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 15px solid #f08a2c;
+}
+.sm-head::before, .sm-head::after {
+  content: '';
+  position: absolute;
+  top: 34%;
+  width: 3px; height: 3px; border-radius: 50%;
+  background: #222;
+}
+.sm-head::before { left: 32%; }
+.sm-head::after  { left: 58%; }
+
+/* Tiny snowman on the front window */
+.mini-snowman {
+  position: absolute;
+  right: 14%; top: -30px;
+  width: 22px;
+  display: flex; flex-direction: column; align-items: center;
+  z-index: 2;
+}
+.mini-snowman span {
+  display: block; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 55%, #dfe8f5 100%);
+}
+.ms-head { width: 10px; height: 10px; }
+.ms-mid  { width: 15px; height: 15px; margin-top: -2px; }
+.ms-base { width: 22px; height: 22px; margin-top: -3px; }
+
+/* Rolling ball */
+.mac-ball {
+  position: absolute;
+  left: 58%; bottom: 8%;
+  width: 7%; aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 55%, #dfe8f5 100%);
+  box-shadow: 0 2px 4px rgba(20,40,90,.15);
+  animation: roll 7s ease-in-out infinite;
+}
+@keyframes roll {
+  0%, 100% { transform: translateX(0) scale(.85); }
+  50%      { transform: translateX(120%) scale(1.1); }
+}
+
+/* ================================================
+   CAST
+   ================================================ */
+.cast { background: var(--bg-alt); }
+.cast-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+.cast-card {
+  grid-column: span 2;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 30px 28px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.cast-card:nth-child(4) { grid-column: 2 / span 2; }
+.cast-card:hover { transform: translateY(-3px); box-shadow: var(--s-md); }
+.cast-emoji {
+  font-size: 2rem;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: var(--purple-tint);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px;
+}
+.cast-card h3 { margin-bottom: 8px; }
+.cast-card p { font-size: 0.9rem; line-height: 1.65; }
+
+/* ---- Steps (3 columns) ---- */
+.steps-grid--3 { grid-template-columns: repeat(3, 1fr); }
+
+/* ================================================
+   PRICING
+   ================================================ */
+.pricing { background: var(--bg); }
+.pricing-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 64px 72px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.pricing-card .section-tag { display: block; }
+.pricing-list { list-style: none; margin-top: 24px; }
+.pricing-list li {
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 12px;
+  color: var(--ink-2);
+}
+.pricing-list li::before {
+  content: '❄';
+  position: absolute; left: 0; top: 0;
+  color: var(--orange);
+}
+.pricing-box {
+  text-align: center;
+  background: var(--bg-alt);
+  border-radius: var(--r-lg);
+  padding: 44px 28px;
+}
+.pricing-price {
+  font-family: var(--serif);
+  font-size: 3.6rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+.pricing-note {
+  font-size: 0.85rem;
+  color: var(--ink-3);
+  margin: 8px 0 28px;
+}
+.pricing-box .btn { white-space: normal; justify-content: center; }
+
+/* ================================================
+   PRIVACY TEASER
+   ================================================ */
+.privacy-teaser { background: var(--bg-alt); }
+.privacy-points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.privacy-point {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 28px;
+}
+.privacy-point strong {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+.privacy-point p { font-size: 0.9rem; line-height: 1.65; }
+.privacy-link { text-align: center; margin-top: 32px; }
+.privacy-link a {
+  font-weight: 600;
+  color: var(--purple);
+  text-decoration: underline;
+  text-decoration-color: rgba(31,53,102,.3);
+  text-underline-offset: 3px;
+}
+
+/* ---- FAQ + support ---- */
+.flocke .faq { background: var(--bg); }
+.support-box {
+  max-width: 720px;
+  margin: 40px auto 0;
+  text-align: center;
+}
+.support-box a {
+  color: var(--purple);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- Inner page (privacy) ---- */
+.flocke .page-title { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+@media (max-width: 480px) { .flocke .page-title { font-size: 1.9rem; } }
+.flocke .page-content a { text-decoration-color: rgba(31,53,102,.3); }
+.flocke .page-content a:hover { text-decoration-color: var(--purple); }
+
+/* ================================================
+   RESPONSIVE
+   ================================================ */
+@media (max-width: 1024px) {
+  .cast-grid { grid-template-columns: 1fr 1fr; }
+  .cast-card, .cast-card:nth-child(4) { grid-column: auto; }
+  .cast-card:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 768px) {
+  .flocke .nav-inner { gap: 12px; }
+  .lang-toggle { margin-left: auto; }
+  .flocke .hamburger { margin-left: 4px; }
+  /* Keep the illustrated desktop on phones (base CSS hides .hero-visual) */
+  .flocke .hero-visual--mac { display: flex; order: 2; }
+  .flocke .hero-inner { gap: 40px; padding-top: 32px; }
+  .flocke .hero-stats { gap: 14px; }
+  .steps-grid--3 { grid-template-columns: 1fr; }
+  .cast-grid { grid-template-columns: 1fr; }
+  .cast-card:last-child { grid-column: auto; }
+  .pricing-card {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 40px 28px;
+  }
+  .privacy-points { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .flocke .hero-title { font-size: 2.6rem; }
+  .flocke .stat-value { font-size: 1.4rem; }
+  .pricing-card { padding: 32px 20px; }
+  .pricing-price { font-size: 3rem; }
+  .mac { border-radius: 12px; padding: 6px; }
+  .mini-snowman { transform: scale(.75); transform-origin: bottom center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mac-ball { animation: none; }
+  .flocke .badge-dot { animation: none; }
+}
