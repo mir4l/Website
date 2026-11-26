@@ -21,6 +21,14 @@ window.APP_CONFIG = {
   // etwa 'assets/hero.mp4'). Leer lassen = illustrierte Desktop-Vorschau.
   heroVideo: '',
   heroPoster: '',
+
+  // Hochformat-Clips (TikTok/Shorts) direkt unter dem Hero.
+  // Leer lassen = Platzhalter-Karten. Sobald hier Clips stehen, ersetzen sie die Platzhalter.
+  // Beispiel:
+  // { src: 'assets/clips/schneemann.mp4', poster: 'assets/clips/schneemann.jpg',
+  //   caption: { de: 'Mein erster Schneemann', en: 'Building my first snowman' } },
+  shorts: [
+  ],
 };
 
 /* URL-PFAD: Der Pfad (givu.top/snowtop) ist der Name dieses Ordners.

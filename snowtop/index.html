@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-256.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="snowtop.css" />
   <script src="config.js"></script>
@@ -32,6 +32,7 @@
         <span class="nav-wordmark" data-name>Snowtop</span>
       </a>
       <ul class="nav-links" id="navLinks">
+        <li><a href="#clips">Clips</a></li>
         <li><a href="#features">Features</a></li>
         <li><a href="#cast"><span lang="de">Figuren</span><span lang="en">Characters</span></a></li>
         <li><a href="#start"><span lang="de">So geht’s</span><span lang="en">How it works</span></a></li>
@@ -61,8 +62,8 @@
           <span lang="de">Menüleisten-App für macOS</span><span lang="en">Menu bar app for macOS</span>
         </div>
         <h1 class="hero-title">
-          <span lang="de">Schnee auf<br /><em>deinem Desktop.</em></span>
-          <span lang="en">Snow on<br /><em>your Desktop.</em></span>
+          <span lang="de">Schnee auf deinem Desktop.<br /><em>Schneemänner inklusive.</em></span>
+          <span lang="en">Snow on your Desktop.<br /><em>Snowmen included.</em></span>
         </h1>
         <p class="hero-subtitle" lang="de">
           <strong data-name>Snowtop</strong> lässt es leise über deinen Bildschirm schneien. Der Schnee bleibt auf deinen Fenstern liegen – und du baust dir daraus Schneemänner.
@@ -131,13 +132,55 @@
     </div>
   </section>
 
+  <!-- =================== SHORTS (vertical clips) =================== -->
+  <!-- PLATZHALTER: Echte Clips in config.js unter "shorts" eintragen – dann ersetzen sie diese Karten. -->
+  <section class="shorts" id="clips">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag"><span lang="de">In Aktion</span><span lang="en">In action</span></span>
+        <h2 class="section-title"><span lang="de">So sieht’s aus.<br /><em>Auf einem echten Mac.</em></span><span lang="en">See it snow.<br /><em>On a real Mac.</em></span></h2>
+      </div>
+    </div>
+    <div class="shorts-wrap reveal">
+      <button class="shorts-arrow shorts-arrow--prev" type="button" data-shorts-prev aria-label="Zurück / Previous">‹</button>
+      <div class="shorts-track" id="shortsTrack">
+          <div class="short short--placeholder">
+            <span class="short-cap"><span lang="de">POV: Es schneit auf deinem Mac</span><span lang="en">POV: it’s snowing on your Mac</span></span>
+            <span class="short-play" aria-hidden="true"></span>
+            <span class="short-soon"><span lang="de">Clip folgt</span><span lang="en">Clip coming soon</span></span>
+          </div>
+          <div class="short short--placeholder">
+            <span class="short-cap"><span lang="de">Fenster verschieben – Schnee rutscht ab</span><span lang="en">Move a window – the snow slides off</span></span>
+            <span class="short-play" aria-hidden="true"></span>
+            <span class="short-soon"><span lang="de">Clip folgt</span><span lang="en">Clip coming soon</span></span>
+          </div>
+          <div class="short short--placeholder">
+            <span class="short-cap"><span lang="de">Mein erster Schneemann</span><span lang="en">Building my first snowman</span></span>
+            <span class="short-play" aria-hidden="true"></span>
+            <span class="short-soon"><span lang="de">Clip folgt</span><span lang="en">Clip coming soon</span></span>
+          </div>
+          <div class="short short--placeholder">
+            <span class="short-cap"><span lang="de">Der Yeti hat Hunger</span><span lang="en">The yeti is hungry</span></span>
+            <span class="short-play" aria-hidden="true"></span>
+            <span class="short-soon"><span lang="de">Clip folgt</span><span lang="en">Clip coming soon</span></span>
+          </div>
+          <div class="short short--placeholder">
+            <span class="short-cap"><span lang="de">Golems gegen Yeti</span><span lang="en">Golems vs. the yeti</span></span>
+            <span class="short-play" aria-hidden="true"></span>
+            <span class="short-soon"><span lang="de">Clip folgt</span><span lang="en">Clip coming soon</span></span>
+          </div>
+      </div>
+      <button class="shorts-arrow shorts-arrow--next" type="button" data-shorts-next aria-label="Weiter / Next">›</button>
+    </div>
+  </section>
+
   <!-- =================== FEATURES =================== -->
   <section class="features section" id="features">
     <div class="container">
       <div class="section-header reveal">
         <span class="section-tag">Features</span>
-        <h2 class="section-title"><span lang="de">Ein kleiner Winter.</span><span lang="en">A little winter.</span></h2>
-        <p class="section-subtitle"><span lang="de">Direkt auf deinem Desktop – während du ganz normal weiterarbeitest.</span><span lang="en">Right on your desktop – while you keep working as usual.</span></p>
+        <h2 class="section-title"><span lang="de">Ein kleiner Winter.<br /><em>Direkt auf deinem Desktop.</em></span><span lang="en">A little winter.<br /><em>Right on your desktop.</em></span></h2>
+        <p class="section-subtitle"><span lang="de">Während du ganz normal weiterarbeitest.</span><span lang="en">While you keep working as usual.</span></p>
       </div>
 
       <div class="features-grid">
@@ -198,7 +241,7 @@
     <div class="container">
       <div class="section-header reveal">
         <span class="section-tag"><span lang="de">Figuren</span><span lang="en">Characters</span></span>
-        <h2 class="section-title"><span lang="de">Du bist nicht allein im Schnee.</span><span lang="en">You’re not alone in the snow.</span></h2>
+        <h2 class="section-title"><span lang="de">Du bist nicht allein.<br /><em>Schalte neue Gäste frei.</em></span><span lang="en">You’re not alone.<br /><em>Unlock new guests.</em></span></h2>
         <p class="section-subtitle"><span lang="de">Sammle Schnee mit dem Pflug und schalte nach und nach neue Gäste frei.</span><span lang="en">Collect snow with the plough and unlock new guests one by one.</span></p>
       </div>
 
@@ -242,7 +285,7 @@
     <div class="container">
       <div class="section-header reveal">
         <span class="section-tag"><span lang="de">So startest du</span><span lang="en">Getting started</span></span>
-        <h2 class="section-title"><span lang="de">Drei Schritte zum ersten Schneemann.</span><span lang="en">Three steps to your first snowman.</span></h2>
+        <h2 class="section-title"><span lang="de">Drei Schritte.<br /><em>Zum ersten Schneemann.</em></span><span lang="en">Three steps.<br /><em>To your first snowman.</em></span></h2>
       </div>
       <div class="steps-grid steps-grid--3">
         <div class="step-card reveal">
@@ -304,7 +347,7 @@
     <div class="container">
       <div class="section-header reveal">
         <span class="section-tag"><span lang="de">Datenschutz</span><span lang="en">Privacy</span></span>
-        <h2 class="section-title"><span lang="de">Dein Desktop bleibt deiner.</span><span lang="en">Your desktop stays yours.</span></h2>
+        <h2 class="section-title"><span lang="de">Dein Desktop bleibt deiner.<br /><em>Keine Daten, nirgendwohin.</em></span><span lang="en">Your desktop stays yours.<br /><em>No data, nowhere.</em></span></h2>
       </div>
       <div class="privacy-points reveal">
         <div class="privacy-point">

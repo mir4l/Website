@@ -77,8 +77,76 @@
       });
     });
 
+    setupShorts();
     startSnow();
   });
+
+  // ---- Vertical clips row ----
+  function setupShorts() {
+    var track = document.getElementById('shortsTrack');
+    if (!track) return;
+    var clips = Array.isArray(cfg.shorts) ? cfg.shorts.filter(function (c) { return c && c.src; }) : [];
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (clips.length) {
+      track.innerHTML = '';
+      clips.forEach(function (c) {
+        var card = document.createElement('div');
+        card.className = 'short';
+        var v = document.createElement('video');
+        v.src = c.src;
+        if (c.poster) v.poster = c.poster;
+        v.muted = true; v.loop = true; v.playsInline = true;
+        v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+        v.preload = 'metadata';
+        card.appendChild(v);
+        if (c.caption && (c.caption.de || c.caption.en)) {
+          var cap = document.createElement('span');
+          cap.className = 'short-cap';
+          ['de', 'en'].forEach(function (l) {
+            var s = document.createElement('span');
+            s.lang = l;
+            s.textContent = c.caption[l] || c.caption.en || c.caption.de;
+            cap.appendChild(s);
+          });
+          card.appendChild(cap);
+        }
+        var snd = document.createElement('button');
+        snd.type = 'button';
+        snd.className = 'short-sound';
+        snd.setAttribute('aria-label', 'Ton an/aus / Sound on/off');
+        card.appendChild(snd);
+        card.addEventListener('click', function () {
+          if (v.paused) { v.play().catch(function () {}); return; }
+          v.muted = !v.muted;
+          card.classList.toggle('is-unmuted', !v.muted);
+          if (!v.muted) track.querySelectorAll('video').forEach(function (o) {
+            if (o !== v) { o.muted = true; o.closest('.short').classList.remove('is-unmuted'); }
+          });
+        });
+        track.appendChild(card);
+      });
+
+      // Play only while visible (saves battery & data on phones)
+      if (!reduce && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            var v = e.target.querySelector('video');
+            if (e.isIntersecting) v.play().catch(function () {}); else v.pause();
+          });
+        }, { threshold: 0.6 });
+        track.querySelectorAll('.short').forEach(function (s) { io.observe(s); });
+      }
+    }
+
+    function step(dir) {
+      var card = track.querySelector('.short');
+      var w = card ? card.getBoundingClientRect().width + 16 : 280;
+      track.scrollBy({ left: dir * w * 2, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    document.querySelectorAll('[data-shorts-prev]').forEach(function (b) { b.addEventListener('click', function () { step(-1); }); });
+    document.querySelectorAll('[data-shorts-next]').forEach(function (b) { b.addEventListener('click', function () { step(1); }); });
+  }
 
   // ---- Falling snow (canvas, pointer-events: none) ----
   function startSnow() {
