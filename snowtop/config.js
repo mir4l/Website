@@ -1,13 +1,13 @@
 /* ================================================
-   FLOCKE — ZENTRALE EINSTELLUNGEN
+   SNOWTOP — ZENTRALE EINSTELLUNGEN
    Alles, was sich bis zum Launch noch ändert, steht hier.
    ================================================ */
 window.APP_CONFIG = {
   // App-Name (erscheint auf der Seite, im Tab-Titel, in Buttons).
-  name: 'Flocke',
+  name: 'Snowtop',
 
   // App-Store-Link. Leer lassen = Button zeigt "Bald im Mac App Store".
-  // Beispiel: 'https://apps.apple.com/app/flocke/id1234567890'
+  // Beispiel: 'https://apps.apple.com/app/snowtop/id1234567890'
   appStoreUrl: '',
 
   // Preis — PLATZHALTER, noch nicht final.
@@ -23,7 +23,7 @@ window.APP_CONFIG = {
   heroPoster: '',
 };
 
-/* URL-PFAD: Der Pfad (givu.top/flocke) ist der Name dieses Ordners.
-   Zum Umbenennen: Ordner "flocke" umbenennen und den Link in der
-   Navigation von /index.html (Eintrag "Flocke") anpassen. Alle Links
+/* URL-PFAD: Der Pfad (givu.top/snowtop) ist der Name dieses Ordners.
+   Zum Umbenennen: Ordner "snowtop" umbenennen und den Link in der
+   Navigation von /index.html (Eintrag "Snowtop") anpassen. Alle Links
    innerhalb dieses Ordners sind relativ und funktionieren weiter. */

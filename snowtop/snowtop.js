@@ -1,9 +1,9 @@
-/* Flocke product page: config, language switch, falling snow.
+/* Snowtop product page: config, language switch, falling snow.
    Loaded in <head> (after config.js) so the language is set before first paint. */
 (function () {
   var cfg = window.APP_CONFIG || {};
   var root = document.documentElement;
-  var STORAGE_KEY = 'flocke-lang';
+  var STORAGE_KEY = 'snowtop-lang';
 
   // ---- Language: saved choice > browser language > English ----
   function storedLang() {
@@ -20,7 +20,7 @@
     root.setAttribute('lang', lang);
     if (persist) { try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {} }
     var tpl = root.getAttribute('data-title-' + lang);
-    if (tpl) document.title = tpl.replace('{name}', cfg.name || 'Flocke');
+    if (tpl) document.title = tpl.replace('{name}', cfg.name || 'Snowtop');
     document.querySelectorAll('[data-price]').forEach(function (el) {
       if (cfg.price && cfg.price[lang]) el.textContent = cfg.price[lang];
     });
