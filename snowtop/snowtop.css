@@ -624,3 +624,14 @@ html[data-lang="en"] .lang-toggle [data-l="en"] {
 @media (max-width: 480px) {
   .snowtop .hero-title { font-size: 2.3rem; }
 }
+
+/* Nav: keep items on one line when the window is narrow */
+.snowtop .nav-links a { white-space: nowrap; }
+@media (max-width: 1024px) and (min-width: 769px) {
+  .snowtop .nav-links { gap: 18px; }
+  .snowtop .nav-inner { gap: 18px; }
+  .snowtop .nav-links a { font-size: 0.82rem; }
+  .snowtop .nav-cta { display: none; }
+  .snowtop .nav-links { margin-right: 0; }
+  .snowtop .lang-toggle { margin-left: auto; }
+}
